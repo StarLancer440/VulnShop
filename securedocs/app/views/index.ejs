@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SecureDocs - CTF Challenge</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header h1 {
+            color: #667eea;
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #666;
+            font-size: 18px;
+        }
+        .nav {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        .nav a:hover {
+            color: #764ba2;
+        }
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .objectives {
+            background: #fff3cd;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #ffc107;
+            margin: 30px 0;
+        }
+        .objectives h2 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        .objectives ol {
+            margin-left: 20px;
+        }
+        .objectives li {
+            margin: 10px 0;
+            color: #856404;
+        }
+        .features {
+            background: #e9ecef;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        .features h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .features ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .features li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        .warning {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #dc3545;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📁 SecureDocs CTF Challenge</h1>
+            <p>OSWA Exam Preparation | Advanced Web Vulnerabilities</p>
+        </div>
+
+        <div class="nav">
+            <% if (user) { %>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/create">Create Document</a>
+                <% if (user.role === 'admin') { %>
+                    <a href="/admin">Admin Panel</a>
+                <% } %>
+                <a href="/logout">Logout</a>
+            <% } else { %>
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            <% } %>
+        </div>
+
+        <div class="content">
+            <h2>🎯 Welcome to SecureDocs CTF Challenge</h2>
+            <p style="margin-top: 15px; font-size: 16px; line-height: 1.6;">
+                SecureDocs is a vulnerable document management system designed as a Capture The Flag challenge for OffSec OSWA exam preparation. This challenge focuses on advanced web application vulnerabilities.
+            </p>
+
+            <div class="warning">
+                <strong>⚠️ WARNING:</strong> This application is intentionally vulnerable. NEVER deploy on public networks or production environments!
+            </div>
+
+            <div class="objectives">
+                <h2>🏁 Challenge Objectives</h2>
+                <ol>
+                    <li><strong>Flag 1 (local.txt):</strong> Gain administrative access through NoSQL injection or JWT manipulation</li>
+                    <li><strong>Flag 2 (proof.txt):</strong> Achieve remote code execution via SSTI, XXE, or command injection</li>
+                </ol>
+                <p style="margin-top: 15px; font-style: italic;">
+                    <strong>Hint:</strong> Start by exploring the authentication system. The MongoDB database uses an interesting query structure...
+                </p>
+            </div>
+
+            <div class="features">
+                <h3>Vulnerability Categories Covered:</h3>
+                <ul>
+                    <li>NoSQL Injection (MongoDB)</li>
+                    <li>JWT Token Manipulation</li>
+                    <li>Server-Side Template Injection (SSTI)</li>
+                    <li>XML External Entity (XXE)</li>
+                    <li>Server-Side Request Forgery (SSRF)</li>
+                    <li>Directory Traversal</li>
+                    <li>Command Injection</li>
+                    <li>Weak Cryptographic Secrets</li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 30px; padding: 20px; background: #d1ecf1; border-radius: 10px; border-left: 5px solid #0c5460;">
+                <h3 style="color: #0c5460;">Getting Started</h3>
+                <p style="color: #0c5460; margin-top: 10px;">
+                    1. <a href="/register" style="color: #0c5460; text-decoration: underline;">Register</a> a new account to explore the application<br>
+                    2. Identify authentication weaknesses<br>
+                    3. Escalate privileges to admin<br>
+                    4. Explore advanced features for RCE opportunities
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

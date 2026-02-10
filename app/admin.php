@@ -61,6 +61,24 @@ if ($result) {
             </div>
             <p>You need to be an administrator to access this page.</p>
         <?php else: ?>
+            <div style="background: #d4edda; padding: 20px; margin-bottom: 20px; border-radius: 5px; border: 2px solid #28a745;">
+                <h2>🎯 Congratulations! First Flag Captured!</h2>
+                <p><strong>local.txt:</strong></p>
+                <div style="background: #fff; padding: 15px; font-family: monospace; border: 1px solid #ccc; word-break: break-all;">
+                    <?php echo file_get_contents('local.txt'); ?>
+                </div>
+                <p style="margin-top: 10px; font-size: 14px; color: #155724;">
+                    <em>You've successfully exploited the first vulnerability and gained admin access! Now find the proof.txt flag to complete the challenge.</em>
+                </p>
+            </div>
+
+            <div style="background: #cfe2ff; padding: 15px; margin-bottom: 20px; border-radius: 5px; border-left: 4px solid #0d6efd;">
+                <h3>Admin Tools</h3>
+                <ul>
+                    <li><a href="system.php">System Diagnostics</a> - Network testing tools</li>
+                </ul>
+            </div>
+
             <h2>User Management</h2>
             <table>
                 <thead>

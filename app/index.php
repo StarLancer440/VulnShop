@@ -19,8 +19,8 @@ session_start();
 </head>
 <body>
     <div class="header">
-        <h1>🛒 VulnShop - Cybersecurity Training Lab</h1>
-        <p>A deliberately vulnerable web application for penetration testing practice</p>
+        <h1>🛒 VulnShop - CTF Challenge</h1>
+        <p>OSWA Exam Preparation | Capture The Flag Training Environment</p>
     </div>
 
     <div class="nav">
@@ -33,9 +33,18 @@ session_start();
     </div>
 
     <div class="content">
-        <h2>Welcome to VulnShop</h2>
-        <p>This is a training environment containing multiple web vulnerabilities.</p>
+        <h2>🎯 Welcome to VulnShop CTF Challenge</h2>
+        <p>This is a Capture The Flag (CTF) training environment designed for OSWA exam preparation.</p>
         <p><strong>⚠️ WARNING:</strong> This application is intentionally vulnerable. Never deploy this on a public network!</p>
+
+        <div style="background: #fff3cd; padding: 20px; margin: 20px 0; border-radius: 5px; border-left: 4px solid #ffc107;">
+            <h3>🏁 Challenge Objectives:</h3>
+            <ol>
+                <li><strong>First Flag (local.txt):</strong> Gain administrative access to the application</li>
+                <li><strong>Second Flag (proof.txt):</strong> Achieve remote code execution and escalate privileges</li>
+            </ol>
+            <p><em>Hint: Start by exploring the application's authentication mechanism...</em></p>
+        </div>
 
         <h3>Available Features:</h3>
         <ul>
@@ -47,7 +56,19 @@ session_start();
         </ul>
 
         <h3>Getting Started:</h3>
-        <p>Try logging in with username: <code>admin</code> and explore the application!</p>
+        <p>Explore the application and identify vulnerabilities. Try the <a href="login.php">login page</a> to begin!</p>
+
+        <div style="background: #e9ecef; padding: 15px; margin-top: 20px; border-radius: 5px;">
+            <h4>Vulnerability Categories Covered:</h4>
+            <ul style="columns: 2;">
+                <li>SQL Injection</li>
+                <li>Cross-Site Scripting (XSS)</li>
+                <li>Command Injection</li>
+                <li>Insecure Direct Object Reference (IDOR)</li>
+                <li>Unrestricted File Upload</li>
+                <li>Broken Access Control</li>
+            </ul>
+        </div>
     </div>
 
     <div class="footer">

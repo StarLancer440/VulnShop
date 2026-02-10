@@ -1,6 +1,6 @@
-# VulnShop - Vulnerable Web Application for Penetration Testing Training
+# VulnShop - CTF Challenge for OSWA Exam Preparation
 
-A deliberately vulnerable web application designed for cybersecurity training and penetration testing practice.
+A deliberately vulnerable web application designed as a Capture The Flag (CTF) challenge for cybersecurity training and OSWA exam preparation.
 
 ## ⚠️ WARNING
 
@@ -10,9 +10,23 @@ This is for **educational purposes only** and should only be run in isolated, co
 
 ---
 
-## 🎯 Purpose
+## 🎯 Challenge Objectives
 
-VulnShop is designed to help cybersecurity students and professionals practice identifying and exploiting common web application vulnerabilities in a legal, safe environment.
+VulnShop is a CTF-style challenge with **two flags** to capture:
+
+### 🏁 Flag 1: local.txt
+**Objective:** Gain administrative access to the web application
+- Exploit authentication vulnerabilities
+- Access the admin panel
+- Retrieve the `local.txt` flag
+
+### 🏁 Flag 2: proof.txt
+**Objective:** Achieve remote code execution and privilege escalation
+- Find and exploit command injection vulnerability
+- Escalate privileges from web server user to root
+- Retrieve the `proof.txt` flag
+
+This challenge simulates common real-world web application security scenarios found in penetration testing and the OffSec OSWA exam.
 
 ### Vulnerabilities Included:
 - SQL Injection (Authentication bypass, Data extraction)
@@ -80,7 +94,37 @@ The application comes with pre-configured user accounts:
 
 ---
 
-## 🧪 Testing Environment
+## 🧪 CTF Challenge Walkthrough
+
+### Phase 1: Reconnaissance
+1. Explore the application at `http://localhost:8080`
+2. Map out available pages and functionality
+3. Identify entry points for user input
+
+### Phase 2: Capture Flag 1 (local.txt)
+1. Identify authentication mechanism weaknesses
+2. Exploit SQL injection in login form
+3. Gain admin access
+4. Retrieve `local.txt` from admin panel
+
+**Example SQL Injection Payload:**
+```bash
+curl -X POST http://localhost:8080/login.php \
+  -d "username=admin' OR '1'='1'--&password=anything"
+```
+
+### Phase 3: Capture Flag 2 (proof.txt)
+1. Explore admin functionality
+2. Find system diagnostics page
+3. Identify command injection vulnerability
+4. Execute system commands
+5. Read `proof.txt` file (requires privilege escalation techniques)
+
+**Example Command Injection:**
+```bash
+# After gaining admin access, use the system diagnostics page
+http://localhost:8080/system.php?ping=127.0.0.1; cat /var/www/html/proof.txt
+```
 
 ### Recommended Tools:
 - **Burp Suite Community Edition** - HTTP proxy and web scanner
@@ -88,30 +132,6 @@ The application comes with pre-configured user accounts:
 - **SQLMap** - SQL injection tool
 - **curl** - Command-line HTTP client
 - **Browser DevTools** - Built-in browser tools
-
-### Sample Testing Commands:
-
-**Test SQL Injection:**
-```bash
-curl -X POST http://localhost:8080/login.php \
-  -d "username=admin' OR '1'='1'--&password=anything"
-```
-
-**Test XSS:**
-```bash
-curl "http://localhost:8080/search.php?q=<script>alert('XSS')</script>"
-```
-
-**Test IDOR:**
-```bash
-curl http://localhost:8080/profile.php?id=1
-curl http://localhost:8080/profile.php?id=2
-```
-
-**Find backup files:**
-```bash
-curl http://localhost:8080/config.php.bak
-```
 
 ---
 
@@ -181,15 +201,15 @@ This application demonstrates vulnerabilities from the OWASP Top 10:
 
 ## 🎓 Learning Objectives
 
-After completing this lab, you should be able to:
-- Identify and exploit SQL injection vulnerabilities
-- Understand and demonstrate XSS attacks
-- Recognize and exploit broken access controls
-- Test for and exploit file upload vulnerabilities
-- Understand CSRF and create proof-of-concept attacks
-- Recognize information disclosure issues
-- Identify security misconfigurations
-- Write professional penetration testing reports
+After completing this CTF challenge, you should be able to:
+- Identify and exploit SQL injection for authentication bypass
+- Perform reconnaissance on web applications
+- Chain multiple vulnerabilities for privilege escalation
+- Exploit command injection vulnerabilities
+- Understand broken access control mechanisms
+- Navigate Linux file systems via command injection
+- Apply OSWA exam methodologies
+- Document findings and proof of exploitation (flags)
 
 ---
 

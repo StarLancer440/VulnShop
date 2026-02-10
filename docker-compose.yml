@@ -1,23 +1,28 @@
 version: '3.8'
 
 services:
-  web:
-    build: .
+  # VulnShop - PHP/MySQL CTF Challenge (Port 8080)
+  vulnshop-web:
+    container_name: vulnshop-web
+    build:
+      context: .
+      dockerfile: dockerfile
     ports:
       - "8080:80"
     volumes:
       - ./app:/var/www/html
     environment:
-      - MYSQL_HOST=db
+      - MYSQL_HOST=vulnshop-db
       - MYSQL_USER=webapp
       - MYSQL_PASSWORD=weak_password123
       - MYSQL_DATABASE=vulnerable_db
     depends_on:
-      - db
+      - vulnshop-db
     networks:
-      - vuln_network
+      - ctf_network
 
-  db:
+  vulnshop-db:
+    container_name: vulnshop-db
     image: mysql:8.0
     environment:
       - MYSQL_ROOT_PASSWORD=root123
@@ -27,8 +32,36 @@ services:
     volumes:
       - ./db_init:/docker-entrypoint-initdb.d
     networks:
-      - vuln_network
+      - ctf_network
+
+  # SecureDocs - Node.js/MongoDB CTF Challenge (Port 8081)
+  securedocs-web:
+    container_name: securedocs-web
+    build:
+      context: ./securedocs
+      dockerfile: Dockerfile
+    ports:
+      - "8081:3000"
+    volumes:
+      - ./securedocs/app:/app/app
+      - ./securedocs/uploads:/app/uploads
+    environment:
+      - MONGO_URI=mongodb://securedocs-db:27017/securedocs
+    depends_on:
+      - securedocs-db
+    networks:
+      - ctf_network
+
+  securedocs-db:
+    container_name: securedocs-db
+    image: mongo:7.0
+    environment:
+      - MONGO_INITDB_DATABASE=securedocs
+    volumes:
+      - ./securedocs/db_init:/docker-entrypoint-initdb.d
+    networks:
+      - ctf_network
 
 networks:
-  vuln_network:
+  ctf_network:
     driver: bridge

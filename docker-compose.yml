@@ -48,9 +48,11 @@ services:
     environment:
       - MONGO_URI=mongodb://securedocs-db:27017/securedocs
     depends_on:
-      - securedocs-db
+      securedocs-db:
+        condition: service_healthy
     networks:
       - ctf_network
+    restart: on-failure
 
   securedocs-db:
     container_name: securedocs-db
@@ -61,6 +63,12 @@ services:
       - ./securedocs/db_init:/docker-entrypoint-initdb.d
     networks:
       - ctf_network
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
 networks:
   ctf_network:

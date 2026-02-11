@@ -22,14 +22,25 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
 // MongoDB connection (NoSQL Injection vulnerability)
-mongoose.connect('mongodb://mongo:27017/securedocs', {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-}).then(() => {
-    console.log('Connected to MongoDB');
-}).catch(err => {
-    console.error('MongoDB connection error:', err);
-});
+const mongoUri = process.env.MONGO_URI || 'mongodb://securedocs-db:27017/securedocs';
+
+// Retry connection logic
+const connectWithRetry = () => {
+    mongoose.connect(mongoUri, {
+        useNewUrlParser: true,
+        useUnifiedTopology: true,
+        serverSelectionTimeoutMS: 5000,
+        socketTimeoutMS: 45000,
+    }).then(() => {
+        console.log('Connected to MongoDB');
+    }).catch(err => {
+        console.error('MongoDB connection error:', err);
+        console.log('Retrying MongoDB connection in 5 seconds...');
+        setTimeout(connectWithRetry, 5000);
+    });
+};
+
+connectWithRetry();
 
 // User schema
 const userSchema = new mongoose.Schema({
@@ -88,6 +99,16 @@ app.use('/api', apiRoutes);
 // Home page
 app.get('/', (req, res) => {
     res.render('index', { user: req.user });
+});
+
+// Health check endpoint
+app.get('/health', (req, res) => {
+    const dbStatus = mongoose.connection.readyState === 1 ? 'connected' : 'disconnected';
+    res.json({
+        status: 'ok',
+        database: dbStatus,
+        uptime: process.uptime()
+    });
 });
 
 // Start server

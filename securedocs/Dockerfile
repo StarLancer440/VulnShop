@@ -1,7 +1,7 @@
 FROM node:18-alpine
 
 # Install necessary packages for CTF challenge
-RUN apk add --no-update sudo bash
+RUN apk add --no-cache sudo bash
 
 WORKDIR /app
 
